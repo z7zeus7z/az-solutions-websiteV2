@@ -1,0 +1,3 @@
+import { motion } from 'framer-motion';
+import styles from './PageIntro.module.css';
+export default function PageIntro({eyebrow,title,description}){return <section className={styles.wrap}><div className={styles.inner}><motion.p initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} className={styles.eyebrow}>{eyebrow}</motion.p><motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.08}}>{title}</motion.h1>{description&&<motion.p initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.16}} className={styles.description}>{description}</motion.p>}</div></section>}

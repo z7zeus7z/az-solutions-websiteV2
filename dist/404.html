@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Redirecting | AZ Solutions</title></head>
+<body>
+<script>
+  (function () {
+    var path = window.location.pathname;
+    var first = path.split('/').filter(Boolean)[0] || '';
+    var appRoutes = ['about', 'services', 'careers', 'contact'];
+    var base = !first || appRoutes.indexOf(first) !== -1 ? '/' : '/' + first + '/';
+    var route = path.slice(base === '/' ? 0 : base.length);
+    var destination = '/' + route + window.location.search + window.location.hash;
+    window.location.replace(base + '?p=' + encodeURIComponent(destination));
+  })();
+</script>
+</body>
+</html>
